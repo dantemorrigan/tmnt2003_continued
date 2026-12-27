@@ -10,3 +10,5 @@ dist/
 src/Shell.*
 StorySlots/
 LauncherBackups/
+PracticeLab/Run/
+PracticeLab/check-error.txt

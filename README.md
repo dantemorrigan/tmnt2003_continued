@@ -88,6 +88,12 @@ If part of the screen is dark or cropped, exit the game and apply **Compatibilit
 - **Missing controls** — save settings in the game to create a compatible `savesetting.dat`. The launcher keeps settings backups in `LauncherBackups`.
 - **Launch problems** — check `TMNTLauncher.log` in the game folder. For the supported game build, look for `Engine FPS` and `Story` entries to see performance and continue events. In a bug report, include Windows version, GPU, resolution and steps to reproduce. Remove personal paths from log excerpts.
 
+## Practice Lab
+
+[Build the optional Practice Lab](PracticeLab/README.md) to select a starting area, test a single heart or 1 HP and try experimental campaign snapshots. The tool has its own save folder and is built from source. The standard launcher download does not include it.
+
+**Windows 11 check** · Alt+Tab and keyboard volume controls worked on the test PC with launcher 1.6.0.
+
 ## Build from source
 
 On 64-bit Windows with .NET Framework 4.8, run the following in PowerShell from the repository root.

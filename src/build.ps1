@@ -1,3 +1,4 @@
+param([switch]$WithLab)
 $ErrorActionPreference = "Stop"
 Push-Location $PSScriptRoot
 try {
@@ -19,6 +20,21 @@ if ($LASTEXITCODE) { throw "Icon build failed" }
 try { & .\EmblemBuilder.exe
 if ($LASTEXITCODE) { throw "Icon render failed" }
 } finally { Remove-Item -LiteralPath .\EmblemBuilder.exe }
-& "$fx\csc.exe" /nologo /target:winexe /platform:anycpu /optimize+ /codepage:65001 /win32icon:Shell.ico /resource:Shell.ico,Shell.ico /out:..\dist\TMNTLauncher.exe /resource:Main.xaml,Main.xaml /resource:Interface.tsv,Interface.tsv /resource:Gameplay.tsv,Gameplay.tsv /resource:Default.conf,dgVoodoo.conf /resource:..\dist\D3D9.dll,D3D9.dll /r:"$fx\WPF\PresentationCore.dll" /r:"$fx\WPF\WindowsBase.dll" /r:"$fx\WPF\PresentationFramework.dll" /r:System.Xaml.dll Launcher.cs Session.cs Input.cs Menu.cs Slots.cs Installer.cs Diagnostics.cs Text.cs
-if ($LASTEXITCODE) { throw "Build failed" }
+$common = @(
+    '/nologo', '/target:winexe', '/platform:anycpu', '/optimize+', '/codepage:65001',
+    '/win32icon:Shell.ico', '/resource:Shell.ico,Shell.ico', '/resource:Main.xaml,Main.xaml',
+    '/resource:Interface.tsv,Interface.tsv', '/resource:Gameplay.tsv,Gameplay.tsv',
+    '/resource:Default.conf,dgVoodoo.conf', '/resource:..\dist\D3D9.dll,D3D9.dll',
+    "/r:$fx\WPF\PresentationCore.dll", "/r:$fx\WPF\WindowsBase.dll",
+    "/r:$fx\WPF\PresentationFramework.dll", '/r:System.Xaml.dll'
+)
+$sources = @(
+    'Launcher.cs', 'Session.cs', 'Input.cs', 'Menu.cs', 'Slots.cs', 'Installer.cs', 'Diagnostics.cs', 'Text.cs'
+)
+& "$fx\csc.exe" @common /out:..\dist\TMNTLauncher.exe @sources
+if ($LASTEXITCODE) { throw 'Launcher build failed' }
+if ($WithLab) {
+    & "$fx\csc.exe" @common /main:LabProgram /out:..\dist\TMNTLab.exe @sources ..\PracticeLab\Lab.cs ..\PracticeLab\StoryTools.cs
+    if ($LASTEXITCODE) { throw 'Practice Lab build failed' }
+}
 } finally { Remove-Item -LiteralPath ..\dist\D3D9.dll,Shell.ico,Shell.png -ErrorAction SilentlyContinue; Pop-Location }
