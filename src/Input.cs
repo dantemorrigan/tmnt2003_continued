@@ -7,29 +7,35 @@ using System.Diagnostics;
 using System.Collections.Generic;
 partial class Launcher {
  const string InputPath="TMNTInput.ini";
- static readonly string[] buttons={"ЛКМ","ПКМ","Нажатие колеса","Колесо вверх","Колесо вниз","Боковая назад","Боковая вперёд"};
- static readonly string[] actions={"Рывок","Бросок","Особая атака","Смена сюрикенов","Сюрикены","Прыжок","Быстрый удар","Сильный удар"};
- static readonly int[] defaults={6,7,2,4,3,0,1,1,1,1,1,1};
+ static string[] buttons { get { return T.Get("MouseButtons").Split('|'); } }
+ static string[] actions { get { return T.Get("GameActions").Split('|'); } }
+ const int VolumeKeys=12;
+ static readonly int[] defaults={6,7,2,4,3,0,1,1,1,1,1,1,1};
+ static readonly string[] inputNames={"Left","Right","Middle","WheelUp","WheelDown","X1","X2","Mouse","Escape","Konami","Continue","Cursor","VolumeKeys"};
  int[] binds,loaded;
  bool Dirty{get{return s.Dirty||!binds.SequenceEqual(loaded);}}
  void ReadInput(){
   binds=(int[])defaults.Clone();
   if(File.Exists(InputPath)){
-   var lines=File.ReadAllLines(InputPath);
-   for(int i=0;i<Math.Min(lines.Length,binds.Length);i++){
+   foreach(string line in File.ReadLines(InputPath)){
+    int split=line.IndexOf('=');
+    if(split<1)continue;
+    string name=line.Substring(0,split).Trim();
+    int i=Array.FindIndex(inputNames,key=>key.Equals(name,StringComparison.OrdinalIgnoreCase));
     int n;
-    if(int.TryParse(lines[i].Split('=').Last(),out n)&&(i<7?n>=-1&&n<=7:n>=0&&n<=1))binds[i]=n;
+    if(i>=0&&int.TryParse(line.Substring(split+1),out n)&&(i<7?n>=-1&&n<=7:n>=0&&n<=1))binds[i]=n;
    }
   }
-  if(!File.Exists(InputPath)&&File.Exists("TMNT.exe")&&Hash(File.ReadAllBytes("TMNT.exe"))!=GameHash)binds[10]=0;
+  if(!supported)binds[10]=0;
   loaded=(int[])binds.Clone();
  }
  void SaveInput(){
-  if(File.Exists(InputPath)&&binds.SequenceEqual(loaded)&&File.ReadAllLines(InputPath).Length==binds.Length)return;
-  var names=new[]{"Left","Right","Middle","WheelUp","WheelDown","X1","X2","Mouse","Escape","Konami","Continue","Cursor"};
+  if(File.Exists(InputPath)&&binds.SequenceEqual(loaded))return;
   string tmp=InputPath+Guid.NewGuid()+".tmp";
-  File.WriteAllLines(tmp,binds.Select((v,i)=>names[i]+"="+v));
-  if(File.Exists(InputPath))File.Replace(tmp,InputPath,null);else File.Move(tmp,InputPath);
+  try{
+   File.WriteAllLines(tmp,binds.Select((v,i)=>inputNames[i]+"="+v));
+   if(File.Exists(InputPath))File.Replace(tmp,InputPath,null);else File.Move(tmp,InputPath);
+  }finally{if(File.Exists(tmp))File.Delete(tmp);}
  }
  // DirectInput scan codes. Preserve the game's shared Esc and reserved slots 8 to 10.
  static readonly int[] keySlots={0,1,2,3,4,5,6,7,11,12,13,14,15};
@@ -39,32 +45,36 @@ partial class Launcher {
   new[]{75,77,76,78,81,82,79,80,156,200,205,208,203}
  };
  static void ApplyCoop(Settings cfg){
-  if(cfg.game==null)throw new InvalidDataException("Не удалось прочитать раскладку игры.");
+  if(cfg.game==null)throw new InvalidDataException(T.Get("GameLayoutMissing"));
   for(int p=0;p<2;p++)for(int i=0;i<keySlots.Length;i++)
    cfg.Write(4+64*p+4*keySlots[i],coop[p][i]);
  }
  void CoopRow(){
   bool ready=Enumerable.Range(0,2).All(p=>keySlots.Select(k=>s.Read(4+64*p+4*k)).SequenceEqual(coop[p]));
-  var preset=Btn(ready?"✓   WASD  +  стрелки и NumPad":"Назначить обоим игрокам",()=>{
+  var preset=Btn(ready?T.Get("CoopReady"):T.Get("CoopAssign"),()=>{
    ApplyCoop(s);ShowPage();Changed();
   });
   preset.IsEnabled=!ready;
-  Row("Локальная игра вдвоём",preset);
+  Row(T.Get("CoopLayout"),preset);
  }
  void MousePage(){
-  Choice("Управление мышью",binds[7].ToString(),"1=Игрок 1|0=Выкл.",v=>binds[7]=int.Parse(v));
-  Choice("Подсветка курсора в меню",binds[11].ToString(),"1=Вкл.|0=Выкл.",v=>binds[11]=int.Parse(v));
-  Note("В меню ЛКМ выбирает пункт, ПКМ возвращает назад. Колесо листает, нажатие подтверждает. Боковые кнопки меняют выбор по горизонтали. F11 переключает режимы мыши по кругу — меню, бой, авто.");
+  Choice(T.Get("MousePlayer"),binds[7].ToString(),T.Get("MousePlayerOptions"),v=>binds[7]=int.Parse(v));
+  Choice(T.Get("MouseCursor"),binds[11].ToString(),T.Get("MouseCursorOptions"),v=>binds[11]=int.Parse(v));
+  Note(T.Get("MouseMenuHelp"));
   if(s.game!=null)CoopRow();
-  string list="-1=Не назначено|"+string.Join("|",Enumerable.Range(0,8).Select(i=>i+"="+actions[i]+(s.game==null?"":"   ·   "+KeyName(s.Read(4+4*i)))));
-  for(int i=0;i<7;i++){
+  string list="-1="+T.Get("MouseUnbound")+"|"+string.Join("|",actions.Select((name,i)=>i+"="+name+(s.game==null?"":"   ·   "+KeyName(s.Read(4+4*i)))));
+  var labels=buttons;
+  for(int i=0;i<labels.Length;i++){
    int index=i;
-   Choice(buttons[i],binds[i].ToString(),list,v=>binds[index]=int.Parse(v));
+   Choice(labels[i],binds[i].ToString(),list,v=>binds[index]=int.Parse(v));
   }
-  Choice("Esc в игре",binds[8].ToString(),"1=Пауза и пропуск|0=Обычный Esc",v=>binds[8]=int.Parse(v));
-  Choice("Пропуск логотипов Konami",binds[9].ToString(),"1=Автоматически|0=Вручную",v=>binds[9]=int.Parse(v));
-  Note("В бою Esc открывает паузу. В роликах и диалогах Esc действует как Enter. Для обычного Esc нажмите Shift + Esc. Привязки действуют только при запуске из лаунчера и активном окне TMNT.");
-  Row("Настройки мыши и пропуска",Btn("Вернуть стандартные",()=>{binds=(int[])defaults.Clone();ShowPage();Changed();}));
+  Choice(T.Get("GameEscape"),binds[8].ToString(),T.Get("GameEscapeOptions"),v=>binds[8]=int.Parse(v));
+  Choice(T.Get("SkipLogos"),binds[9].ToString(),T.Get("SkipLogoOptions"),v=>binds[9]=int.Parse(v));
+  Note(T.Get(supported?"GameEscapeHelp":"GameEscapeFallback"));
+  Row(T.Get("MouseSettings"),Btn(T.Get("MouseReset"),()=>{
+   for(int i=0;i<binds.Length;i++)if(i!=10&&i!=VolumeKeys)binds[i]=defaults[i];
+   ShowPage();Changed();
+  }));
  }
  delegate IntPtr Callback(int n,IntPtr msg,IntPtr data);
  [DllImport("user32.dll")]static extern IntPtr SetWindowsHookEx(int kind,Callback proc,IntPtr module,uint thread);
@@ -72,6 +82,7 @@ partial class Launcher {
  [DllImport("user32.dll")]static extern bool UnhookWindowsHookEx(IntPtr h);
  [DllImport("user32.dll")]static extern IntPtr CallNextHookEx(IntPtr h,int n,IntPtr msg,IntPtr data);
  [DllImport("user32.dll")]static extern IntPtr GetForegroundWindow();
+ [DllImport("user32.dll")]static extern bool PostMessage(IntPtr h,uint msg,IntPtr wParam,IntPtr lParam);
  [DllImport("user32.dll")]static extern short GetAsyncKeyState(int vk);
  [StructLayout(LayoutKind.Sequential)]struct KeyStroke {
   public uint type;
@@ -98,10 +109,10 @@ partial class Launcher {
  long[] until=new long[14];
  HashSet<int> pressed=new HashSet<int>();
  Stopwatch clock;
- bool escapeDown;
+ bool escapeDown,escapeRouted;
  int wheel;
  long nextLogo;
- bool Active(){return inputWindow!=IntPtr.Zero&&GetForegroundWindow()==inputWindow;}
+ bool Active(){return inputWindow!=IntPtr.Zero&&GetForegroundWindow()==inputWindow&&!IsIconic(inputWindow);}
  void Stroke(int scan,bool down){
   uint vk=MapVirtualKey((uint)(scan<128?scan:0xe000|(scan&127)),3);
   var stroke=new KeyStroke{type=1,key=new KeyPayload{vk=(ushort)vk,scan=(ushort)(scan&127),flags=8u|(scan>127?1u:0u)|(down?0u:2u)}};
@@ -113,7 +124,7 @@ partial class Launcher {
   if(pressed.Add(scan))Stroke(scan,true);
  }
  void Release(bool all){
-  if(all){Array.Clear(held,0,held.Length);Array.Clear(until,0,until.Length);escapeDown=false;wheel=0;}
+  if(all){Array.Clear(held,0,held.Length);Array.Clear(until,0,until.Length);wheel=0;}
   if(pressed.Count==0)return;
   long now=clock.ElapsedMilliseconds;
   foreach(int scan in pressed.ToArray()){
@@ -122,19 +133,44 @@ partial class Launcher {
    if(!keep||all){Stroke(scan,false);pressed.Remove(scan);}
   }
  }
+ IntPtr launcherWindow;
+ readonly bool[] volumeHeld=new bool[3];
+ bool RouteVolume(int index,bool up){
+  // Let Windows process the keyboard command through the launcher's normal window procedure.
+  const uint WM_APPCOMMAND=0x319;
+  const int APPCOMMAND_VOLUME_MUTE=8;
+  if(up){
+   bool routed=volumeHeld[index];
+   volumeHeld[index]=false;
+   return routed;
+  }
+  if(index==0&&volumeHeld[index])return true;
+  var command=new IntPtr((APPCOMMAND_VOLUME_MUTE+index)<<16);
+  volumeHeld[index]=launcherWindow!=IntPtr.Zero&&PostMessage(launcherWindow,WM_APPCOMMAND,launcherWindow,command);
+  return volumeHeld[index];
+ }
  IntPtr OnKey(int n,IntPtr msg,IntPtr data){
-  if(n==0&&Active()&&Marshal.ReadInt32(data)==122&&binds[7]==1){
-   bool down=(msg.ToInt32()&1)==0;
+  if(n!=0||!Active())return CallNextHookEx(IntPtr.Zero,n,msg,data);
+  int key=Marshal.ReadInt32(data);
+  bool up=(msg.ToInt32()&1)!=0;
+  const int VK_VOLUME_MUTE=0xad,VK_VOLUME_UP=0xaf,LLKHF_INJECTED=0x10;
+  if(key>=VK_VOLUME_MUTE&&key<=VK_VOLUME_UP&&binds[VolumeKeys]==1&&
+     (Marshal.ReadInt32(data,8)&LLKHF_INJECTED)==0&&RouteVolume(key-VK_VOLUME_MUTE,up))return new IntPtr(1);
+  if(key==122&&binds[7]==1){
+   bool down=!up;
    if(down&&!toggleHeld){forcedMode=(forcedMode+1)%3;nextState=0;Log("Mouse mode "+forcedMode);}
    toggleHeld=down;return new IntPtr(1);
   }
-  if(n==0&&binds[8]==1&&Active()&&Marshal.ReadInt32(data)==27){
-   bool up=(msg.ToInt32()&1)!=0;
-   if(escapeDown||(!nativeEscape&&!up&&GetAsyncKeyState(16)>=0&&GetAsyncKeyState(17)>=0&&GetAsyncKeyState(18)>=0)){
-    if(!escapeDown)Press(7,false);
-    escapeDown=!up;
-    return new IntPtr(1);
+  if(key==27&&binds[8]==1){
+   // Keep the route chosen on key-down through autorepeat and scene changes.
+   if(!up&&!escapeDown){
+    escapeRouted=!nativeEscape&&GetAsyncKeyState(16)>=0&&GetAsyncKeyState(17)>=0&&GetAsyncKeyState(18)>=0;
+    if(escapeRouted)Press(7,false);
    }
+   escapeDown=!up;
+   bool consume=escapeRouted;
+   if(up)escapeRouted=false;
+   if(consume)return new IntPtr(1);
   }
   return CallNextHookEx(IntPtr.Zero,n,msg,data);
  }
@@ -181,28 +217,53 @@ partial class Launcher {
    return red>=4;
 
  }
+ int MenuScan(int offset,int fallback){
+  if(s.game==null)return fallback;
+  int code=s.Read(offset);
+  return keys.ContainsKey(code)?code:fallback;
+ }
  void AssignScans(){
   for(int i=0;i<7;i++){
    int k=binds[i]<0||s.game==null?0:s.Read(4+4*binds[i]);
    scans[i]=keys.ContainsKey(k)?k:0;
   }
-  scans[7]=scans[8]=scans[9]=28;
-  scans[10]=17;scans[11]=31;scans[12]=30;scans[13]=32;
-  if(s.game!=null){
-   scans[7]=scans[9]=s.Read(48);
-   scans[10]=s.Read(52);scans[11]=s.Read(60);scans[12]=s.Read(64);scans[13]=s.Read(56);
-  }
+  scans[7]=scans[9]=MenuScan(48,28);
+  scans[8]=28;
+  scans[10]=MenuScan(52,17);scans[11]=MenuScan(60,31);
+  scans[12]=MenuScan(64,30);scans[13]=MenuScan(56,32);
  }
- void BeginInput(IntPtr h){
+ void BeginInput(IntPtr h,bool border){
   EndInput();inputWindow=h;clock=Stopwatch.StartNew();nextLogo=100;
+  launcherWindow=new System.Windows.Interop.WindowInteropHelper(w).Handle;
   AssignScans();
   keyboard=OnKey;mouse=OnMouse;
   if(binds[7]==1)mh=SetWindowsHookEx(14,mouse,GetModuleHandle(null),0);
-  if(binds[8]==1||binds[7]==1)kh=SetWindowsHookEx(13,keyboard,GetModuleHandle(null),0);
-  Log("Mouse="+(mh!=IntPtr.Zero)+" Esc="+(kh!=IntPtr.Zero)+" Konami="+binds[9]);
+  if(binds[8]==1||binds[7]==1||binds[VolumeKeys]==1)kh=SetWindowsHookEx(13,keyboard,GetModuleHandle(null),0);
+  Log("Mouse="+(mh!=IntPtr.Zero)+" Esc="+(kh!=IntPtr.Zero&&binds[8]==1)+" Konami="+binds[9]+" VolumeKeys="+(kh!=IntPtr.Zero&&binds[VolumeKeys]==1));
+  bool focused=Active();
+  int gameId=child.Id;
+  if(!focused&&border)DropTopmost(h,gameId);
   inputTimer=new DispatcherTimer(DispatcherPriority.Input){Interval=TimeSpan.FromMilliseconds(10)};
   inputTimer.Tick+=(o,e)=>{
-   if(!Active()){FlushClicks(true);HidePointer();if(pressed.Count>0||escapeDown||wheel!=0)Release(true);return;}
+   if(!Active()){
+    if(focused){
+     focused=false;
+     if(border)DropTopmost(h,gameId);
+     Log("Game focus lost");
+    }
+    FlushClicks(true);HidePointer();
+    Array.Clear(volumeHeld,0,volumeHeld.Length);
+    toggleHeld=escapeDown=escapeRouted=false;
+    nextState=0;
+    if(pressed.Count>0||wheel!=0)Release(true);
+    return;
+   }
+   if(!focused){
+    focused=true;
+    ResetStats();
+    if(border)CheckWindow(h,gameId,true);
+    Log("Game focus restored");
+   }
    FlushClicks(false);Release(false);
    long now=clock.ElapsedMilliseconds;
    UpdateMode(now);
@@ -220,8 +281,9 @@ partial class Launcher {
   var before=(byte[])s.game.Clone();
   ApplyCoop(s);page=5;ShowPage();AssignScans();
   clock=Stopwatch.StartNew();
-  if(MenuInput(0,false,0)||!MenuInput(0,true,0)||!pendingUp[0])throw new Exception("short click");
-  pendingUp[0]=false;clickDeadline[0]=0;
+  if(!MenuInput(0,false,0)||!MenuInput(0,true,0)||pendingConfirm<=0)throw new Exception("short click");
+  FlushClicks(true);
+  if(pendingConfirm!=0)throw new Exception("pending confirmation");
   if(MenuInput(1,true,0))throw new Exception("normal release");
   if(!scans.Take(9).SequenceEqual(new[]{33,34,46,45,16,18,19,28,28}))throw new Exception("mouse");
   var assigned=new HashSet<int>();
@@ -240,7 +302,8 @@ partial class Launcher {
   if(inputTimer!=null)inputTimer.Stop();ResetMenu();
   if(mh!=IntPtr.Zero)UnhookWindowsHookEx(mh);
   if(kh!=IntPtr.Zero)UnhookWindowsHookEx(kh);
-  kh=mh=inputWindow=IntPtr.Zero;
+  kh=mh=inputWindow=launcherWindow=IntPtr.Zero;
+  Array.Clear(volumeHeld,0,volumeHeld.Length);
   if(clock!=null)Release(true);
  }
 }

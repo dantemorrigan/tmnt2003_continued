@@ -1,0 +1,111 @@
+UiExitGame	Close the game first.	Сначала выйдите из игры.
+UiFilesChanged	The files changed on disk. Select Tools → Reload from disk.	Файлы изменились. Перечитайте настройки на вкладке «Сервис».
+UiUnknownSettings	Unsupported game settings format.	Неизвестная версия настроек игры.
+UiDisplay	Display	Экран
+UiGraphics	Graphics	Графика
+UiControls	Controls	Управление
+UiProfiles	Profiles	Профили
+UiTools	Tools	Сервис
+UiMouse	Mouse & Esc	Мышь и Esc
+UiStory	Story & saves	Сюжет и слоты
+UiChanged	Play will save your changes before the game starts.	Есть изменения. «Играть» сохранит их перед запуском.
+UiSynced	Settings match the files on disk.	Настройки совпадают с файлами игры.
+UiOffOn	false=Off|true=On	false=Выкл.|true=Вкл.
+UiResolution	Render resolution	Разрешение рендеринга
+UiResolutions	unforced=Game default|desktop=Desktop resolution|1280x720=1280 × 720   HD|1600x900=1600 × 900|1920x1080=1920 × 1080   Full HD|1920x1200=1920 × 1200|2560x1440=2560 × 1440   QHD|3440x1440=3440 × 1440   21∶9|3840x2160=3840 × 2160   4K UHD|1024x768=1024 × 768   4∶3|1600x1200=1600 × 1200   4∶3|1920x1440=1920 × 1440   4∶3|2880x2160=2880 × 2160   4∶3	unforced=Как в игре|desktop=Как на рабочем столе|1280x720=1280 × 720   HD|1600x900=1600 × 900|1920x1080=1920 × 1080   Full HD|1920x1200=1920 × 1200|2560x1440=2560 × 1440   QHD|3440x1440=3440 × 1440   21∶9|3840x2160=3840 × 2160   4K UHD|1024x768=1024 × 768   4∶3|1600x1200=1600 × 1200   4∶3|1920x1440=1920 × 1440   4∶3|2880x2160=2880 × 2160   4∶3
+UiMode	Display mode	Режим экрана
+UiModes	game=Game default|border=Borderless fullscreen|window=Windowed|full=Fullscreen|fake=Virtual fullscreen	game=Как в игре|border=Окно без рамки на весь экран|window=В окне|full=Полноэкранный|fake=Виртуальный полный экран
+UiScaling	Scaling	Масштабирование
+UiScaleModes	stretched_ar=Keep aspect ratio|stretched_4_3=Classic 4∶3|stretched=Stretch to fill|centered=Center	stretched_ar=Сохранить пропорции|stretched_4_3=Классические 4∶3|stretched=Растянуть на весь экран|centered=По центру
+UiLimit	Frame limit	Лимит кадров
+UiLimitModes	60=60 FPS   ·   recommended|30=30 FPS   ·   experimental|0=Uncapped   ·   experimental	60=60 FPS   ·   рекомендуется|30=30 FPS   ·   тест|0=Без лимита   ·   тест
+UiVSync	Vertical sync	Вертикальная синхронизация
+UiForce	false=Game default|true=Force on	false=Как в игре|true=Принудительно
+UiApi	Graphics API	Графический API
+UiApiModes	bestavailable=Automatic|d3d11_fl11_0=DirectX 11|d3d12_fl11_0=DirectX 12   ·   FL 11.0|d3d12_fl12_0=DirectX 12   ·   FL 12.0	bestavailable=Автоматически|d3d11_fl11_0=DirectX 11|d3d12_fl11_0=DirectX 12   ·   FL 11.0|d3d12_fl12_0=DirectX 12   ·   FL 12.0
+UiCenter	Center the window	По центру в оконном режиме
+UiBase	Game resolution is	В файле игры —
+UiScaleHelp	. dgVoodoo sets the render resolution separately. Scaling does not change the field of view.	. Рендеринг dgVoodoo задаётся отдельно. Масштабирование не меняет угол обзора.
+UiMsaa	Anti-aliasing (MSAA)	Сглаживание MSAA
+UiMsaaModes	appdriven=Game default|off=Off|2x=2×|4x=4×|8x=8×	appdriven=Как в игре|off=Выкл.|2x=2×|4x=4×|8x=8×
+UiFilter	Texture filtering	Фильтрация текстур
+UiFilters	appdriven=Game default|bilinear=Bilinear|trilinear=Trilinear|2=Anisotropic 2×|4=Anisotropic 4×|8=Anisotropic 8×|16=Anisotropic 16×	appdriven=Как в игре|bilinear=Билинейная|trilinear=Трилинейная|2=Анизотропная 2×|4=Анизотропная 4×|8=Анизотропная 8×|16=Анизотропная 16×
+UiResampling	Scaling filter	Фильтр масштабирования
+UiResamplers	pointsampled=Nearest neighbor|bilinear=Bilinear|bicubic=Bicubic|lanczos-2=Lanczos 2|lanczos-3=Lanczos 3	pointsampled=Ближайший пиксель|bilinear=Билинейный|bicubic=Бикубический|lanczos-2=Lanczos 2|lanczos-3=Lanczos 3
+UiMip	Texture mipmaps	Mip-уровни текстур
+UiMipModes	appdriven=Game default|disabled=Disabled|autogen_point=Auto · point|autogen_bilinear=Auto · bilinear	appdriven=Как в игре|disabled=Отключить|autogen_point=Авто · точечный|autogen_bilinear=Авто · билинейный
+UiPoint	Preserve point sampling	Сохранить точечный фильтр
+UiRt	Scale render targets and apply MSAA	Масштаб и MSAA для промежуточных текстур
+UiMsaaHelp	If parts of effects or menus disappear, turn off MSAA and render target scaling. MSAA support depends on your graphics card.	Если эффекты или интерфейс отображаются частично, попробуйте отключить MSAA и масштабирование промежуточных текстур. Поддержка MSAA зависит от видеокарты.
+UiBrightness	Brightness=Brightness	Brightness=Яркость
+UiContrast	Contrast=Contrast	Contrast=Контраст
+UiColor	Color=Saturation	Color=Насыщенность
+UiCode	Code	Код
+UiMissingSettings	Unknown or missing savesetting.dat. Launch the game and save your settings in its options menu.	Не удалось подтвердить формат savesetting.dat. Запустите игру и сохраните настройки в её меню.
+UiPlayer	Player	Игрок
+UiPlayers	0=Player 1|1=Player 2	0=Игрок 1|1=Игрок 2
+UiDevice	Input device	Раскладка
+UiDevices	0=Keyboard|1=Gamepad · DirectInput	0=Клавиатура|1=Геймпад · DirectInput
+UiKeyboardHelp	Keys assigned to the other player are hidden. You can swap your own bindings. Num Enter is the Enter key on the numeric keypad.	Клавиши второго участника скрыты. В своей раскладке можно менять назначения местами. Num Enter — отдельная клавиша на цифровом блоке.
+UiPadHelp	DirectInput button numbers start at 1. Select the active controller in the game menu.	Номера кнопок DirectInput начинаются с 1. Выберите активное устройство в меню самой игры.
+UiUp	Up	Вверх
+UiRight	Right	Вправо
+UiDown	Down	Вниз
+UiLeft	Left	Влево
+UiButton	=Button	=Кнопка
+UiStart	Start / confirm	Старт / подтверждение
+UiProfileHelp	All profiles use borderless fullscreen, preserve the aspect ratio, enable vertical sync and limit rendering to 60 FPS.	Все профили включают окно без рамки, сохранение пропорций, вертикальную синхронизацию и лимит 60 FPS.
+UiDesktop	Desktop resolution	По размеру рабочего стола
+UiSafe	Compatibility	Совместимость
+UiSafeHelp	DirectX 11 with MSAA and render target scaling disabled. Try this first if part of the picture goes dark.	DirectX 11 без MSAA и без принудительного масштабирования промежуточных текстур. Начните отсюда, если часть экрана темнеет.
+UiFixedHelp	Fixed resolutions use DirectX 11, 4× MSAA and 16× anisotropic filtering.	Профили с фиксированным разрешением используют DirectX 11, MSAA 4× и анизотропную фильтрацию 16×.
+UiDownload	Download from GitHub	Скачать с GitHub
+UiDiagnostics	Startup diagnostics	Диагностика запуска
+UiLog	Open log	Журнал
+UiDiscard	Discard launcher changes	Отменить правки в лаунчере
+UiReload	Reload from disk	Перечитать с диска
+UiDiscardConfirm	Discard unsaved changes?	Отменить несохранённые изменения?
+UiCapture	Keep the cursor in the window	Удерживать курсор в окне
+UiScreensaver	Disable the Windows screen saver	Отключить заставку Windows
+UiToggle	Allow Alt + Enter	Разрешить Alt + Enter
+UiToggleModes	true=No|false=Yes	true=Нет|false=Да
+UiBackups	Settings are backed up before changes are written. Restoring replaces graphics and available game settings, including controls. Progress in savegame.dat stays intact.	Перед записью создаётся копия настроек. Восстановление заменит графику и доступные настройки игры, включая управление. Прогресс в savegame.dat не затрагивается.
+UiRestore	Restore	Восстановить
+UiRestoreConfirm	Replace your current settings with this backup?	Загрузить эту копию с заменой текущих настроек?
+UiRestored	Backup restored.	Копия восстановлена.
+UiDisplayHint	Borderless mode uses a base resolution up to 1280 × 720. dgVoodoo controls the output resolution.	Для стабильного старта без рамки используется база до 1280 × 720. Итоговое разрешение задаёт dgVoodoo.
+UiGraphicsHint	Adjust image quality and texture processing in dgVoodoo.	Качество изображения и обработка текстур в dgVoodoo.
+UiControlsHint	Set up keyboard and controller buttons for both players.	Назначения клавиш и кнопок для двух игроков.
+UiProfileHint	Choose a profile and review the settings before applying them.	Выберите настройки и проверьте их перед применением.
+UiToolsHint	Windows settings and backups	Параметры Windows и резервные копии
+UiMouseHint	Player 1 bindings. Hold a mouse button for a longer press.	Назначения первого игрока. Удерживайте кнопку для длительного нажатия.
+UiStoryHint	Continues and local save files	Запас попыток и сохранения на диске
+UiMissingFiles	TMNT.exe and D3D9.dll must be in the launcher folder.	Нужны TMNT.exe и D3D9.dll рядом с лаунчером.
+UiSaved	Settings saved.	Настройки сохранены.
+UiCloseConfirm	Close without saving?	Закрыть без сохранения?
+UiRunning	Game running. Exit the game before applying changes.	Игра запущена. Для применения настроек выйдите из игры.
+UiUnlimited	Unlimited continues enabled.	Продолжения без лимита включены.
+UiStartFailed	Could not start the game.	Не удалось запустить игру.
+UiLaunching	Starting game…	Запускаем игру…
+UiEarlyExit	Game closed during startup	Игра закрылась при запуске
+UiClosed	Game closed	Игра закрыта
+UiCrashed	Game exited with an error	Игра завершилась с ошибкой
+UiLogHint	  ·  Tools → Open log	  ·  Сервис → Журнал
+UiWaiting	Waiting for the game window…	Ожидание окна игры…
+UiStarted	Game running.	Игра запущена.
+UiMonitorFailed	Game monitoring stopped. Open the log under Tools.	Ошибка наблюдения. Откройте журнал в разделе «Сервис».
+UiBrowse	TMNT 2003 Continued  /  Select TMNT.exe in your game folder	TMNT 2003 Continued  /  Выберите TMNT.exe в папке установленной игры
+UiSelectExe	Select TMNT.exe.	Выберите файл TMNT.exe.
+UiExitInstall	Close the game before installing.	Перед установкой закройте игру.
+UiPrompt	Install TMNT 2003 Continued in\n	Установить TMNT 2003 Continued в папку\n
+UiPrevious	Your previous launcher will be saved as a .bak file.\n	Предыдущий лаунчер останется в копии .bak.\n
+UiDefaults	Missing D3D9.dll and dgVoodoo.conf files will be added. Your existing settings and saves will be preserved.	Будут добавлены недостающие D3D9.dll и dgVoodoo.conf. Существующие настройки и сохранения останутся на месте.
+UiPlay	▶    Play	▶    Играть
+UiApply	Apply	Применить
+UiWindow	TMNT   /   Launcher	TMNT   /   Лаунчер
+UiKnown	Supported game build	Совместимая версия игры
+UiUnknown	Unknown build · standard continues only. Use F11 to switch mouse modes.	Другая версия игры · обычные продолжения. Режим мыши меняется по F11.
+UiMissing	Game files missing from the selected folder\n{0}	В выбранной папке не хватает файлов игры\n{0}
+UiInvalidConf	The dgVoodoo.conf file is missing required settings. Back it up, rename it and restart the launcher to create a compatible file.\n{0}	В dgVoodoo.conf нет необходимых настроек. Сохраните копию, переименуйте файл и запустите лаунчер заново для создания совместимой версии.\n{0}
+UiUnsafeRate	This game runs at 60 simulation steps per second. Other frame limits may cause slowdowns or skipped frames. Use this limit anyway?	Игра рассчитана на 60 шагов в секунду. Другой лимит может замедлить игру или вызвать пропуск кадров. Оставить выбранный лимит?
+UiHide	Keep the launcher open for mouse controls and automatic backups. Minimize it instead?	Для управления мышью и автокопий нужен работающий лаунчер. Свернуть его?

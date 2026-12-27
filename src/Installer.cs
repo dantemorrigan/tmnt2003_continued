@@ -1,11 +1,12 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Windows;
 using Microsoft.Win32;
 
-[assembly: AssemblyVersion("1.5.0.0")]
+[assembly: AssemblyVersion("1.6.0.0")]
 [assembly: AssemblyProduct("TMNT 2003 Continued")]
 
 partial class Launcher {
@@ -38,22 +39,24 @@ partial class Launcher {
   var self=Assembly.GetExecutingAssembly().Location;
   if(!File.Exists("TMNT.exe")){
    var dialog=new OpenFileDialog{
-    Title="TMNT 2003 Continued  /  Выберите TMNT.exe в папке установленной игры",
+    Title=T.Get("UiBrowse"),
     Filter="Teenage Mutant Ninja Turtles (2003)|TMNT.exe",RestoreDirectory=true
    };
    if(dialog.ShowDialog()!=true)return false;
    if(!String.Equals(Path.GetFileName(dialog.FileName),"TMNT.exe",StringComparison.OrdinalIgnoreCase))
-    throw new InvalidDataException("Выберите файл TMNT.exe.");
+    throw new InvalidDataException(T.Get("UiSelectExe"));
    Environment.CurrentDirectory=Path.GetDirectoryName(dialog.FileName);
   }
-  if(!File.Exists("TMNT.DAT"))throw new InvalidDataException("Рядом с TMNT.exe нет TMNT.DAT. Проверьте установку игры.");
+  var files=new[]{"TMNT.DAT","TMNT_V00.DAT","TMNT_V01.DAT","TMNT_V02.DAT","bgm.afs","se.afs","voice.afs"};
+  var missing=files.Where(path=>!File.Exists(path)||new FileInfo(path).Length==0).ToArray();
+  if(missing.Length>0)throw new InvalidDataException(T.Format("UiMissing",string.Join(", ",missing)));
   bool copy=!String.Equals(self,Path.GetFullPath("TMNTLauncher.exe"),StringComparison.OrdinalIgnoreCase);
   if(!copy && File.Exists(Settings.Conf) && File.Exists("D3D9.dll"))return true;
-  if(Playing())throw new IOException("Перед установкой закройте игру.");
+  if(Playing())throw new IOException(T.Get("UiExitInstall"));
   bool replace=copy && File.Exists("TMNTLauncher.exe");
-  string prompt="Установить TMNT 2003 Continued в папку\n"+Environment.CurrentDirectory+"?\n\n"+
-   (replace?"Предыдущий лаунчер останется в копии .bak.\n":"")+
-   "Будут добавлены недостающие D3D9.dll и dgVoodoo.conf. Существующие настройки и сохранения останутся на месте.";
+  string prompt=T.Get("UiPrompt")+Environment.CurrentDirectory+"?\n\n"+
+   (replace?T.Get("UiPrevious"):"")+
+   T.Get("UiDefaults");
   if(MessageBox.Show(prompt,"TMNT 2003 Continued",MessageBoxButton.YesNo,MessageBoxImage.Question)!=MessageBoxResult.Yes)return false;
   InstallDefaults();
   if(copy)using(var source=File.OpenRead(self))InstallFile("TMNTLauncher.exe",source,replace);

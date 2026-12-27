@@ -2,82 +2,100 @@
 
 <div align="center">
 
-**Неофициальный лаунчер для Teenage Mutant Ninja Turtles (2003) на Windows 11**
+**Unofficial Windows 11 launcher for Teenage Mutant Ninja Turtles (2003)**
 
-[**Скачать TMNTLauncher.exe**](https://github.com/dantemorrigan/tmnt2003_continued/releases/latest/download/TMNTLauncher.exe)　·　[Релизы и SHA-256](https://github.com/dantemorrigan/tmnt2003_continued/releases)　·　[Сообщить об ошибке](https://github.com/dantemorrigan/tmnt2003_continued/issues/new)
+English　·　[Русский](README.ru.md)
+
+[**Download TMNTLauncher.exe**](https://github.com/dantemorrigan/tmnt2003_continued/releases/latest/download/TMNTLauncher.exe)　·　[Releases & checksums](https://github.com/dantemorrigan/tmnt2003_continued/releases)　·　[Report a bug](https://github.com/dantemorrigan/tmnt2003_continued/issues/new)
 
 </div>
 
-## Какая версия игры нужна
+Choose a rendering resolution up to **4K**, play local co-op on one keyboard and keep five copies of your story progress. The launcher includes a graphics wrapper and input tools. **You need your own installed copy of the game.**
 
-Нужна **Teenage Mutant Ninja Turtles (2003) от Konami для Windows, 32-битная PC-версия (x86)**. Выбирайте первую игру серии 2003 года. Battle Nexus, Mutant Nightmare, TMNT (2007) и образы для эмуляторов не подходят. **1.5.0 — версия лаунчера.** В свойствах проверенного игрового файла номер версии отсутствует.
+<a id="какая-версия-игры-нужна"></a>
 
-Для **продолжений без лимита и автоматического распознавания игровых состояний** лаунчер проверяет точную сборку по SHA-256. Сверяйте исходный **TMNT.exe** до установки мода.
+## Which game build do I need?
 
-| Признак | Проверенная сборка |
-|---|---|
-| Размер TMNT.exe | 2 150 400 байт |
-| SHA-256 | `6D51922B33855BD5DA262E795A5156068B3C095DB642758ED0C4A076699DA8D4` |
-| Файлы рядом | TMNT.DAT, TMNT_V00.DAT, TMNT_V01.DAT, TMNT_V02.DAT, bgm.afs, se.afs, voice.afs |
+Use **Konami’s Teenage Mutant Ninja Turtles (2003) for Windows, 32-bit (x86)**. Battle Nexus, Mutant Nightmare, TMNT (2007) and console images are incompatible. **1.6.0** is the launcher version. The supported game executable has no version number in Windows file properties.
 
-**Как проверить за несколько секунд.** В Проводнике откройте папку с TMNT.exe, введите `powershell` в адресной строке и нажмите Enter. Вставьте команду и нажмите Enter ещё раз.
+The launcher checks the original `TMNT.exe` and shows its compatibility status. **Unlimited continues and automatic game state detection** require an exact SHA-256 match.
+
+| File | Supported PC build |
+|:--|:--|
+| `TMNT.exe` size | 2,150,400 bytes |
+| `TMNT.exe` SHA-256 | `6D51922B33855BD5DA262E795A5156068B3C095DB642758ED0C4A076699DA8D4` |
+| Game data in the same folder | TMNT.DAT, TMNT_V00.DAT, TMNT_V01.DAT, TMNT_V02.DAT, bgm.afs, se.afs, voice.afs |
+
+<details>
+<summary>Check your game before installation with PowerShell</summary>
+
+Open the game folder in File Explorer, type `powershell` in the address bar and press Enter. Paste this command and press Enter again.
 
 ```powershell
 (Get-FileHash -LiteralPath .\TMNT.exe -Algorithm SHA256).Hash -eq '6D51922B33855BD5DA262E795A5156068B3C095DB642758ED0C4A076699DA8D4'
 ```
 
-- **True** — игровой EXE совпадает с поддерживаемой сборкой.
-- **False** — EXE отличается. Совместимость остальных функций не проверена. Если игра запускается, выберите **Сюжет и слоты → Продолжения в сюжете → Обычные** и переключайте режим мыши вручную через **F11**.
+- **True** — the executable matches the supported build.
+- **False** — compatibility is unverified. The launcher keeps the original continue rules. If the game runs, use **F11** to switch mouse modes manually.
 
-## Первый запуск
+</details>
 
-1. Установите свою PC-версию игры в папку с правом записи. Запустите игру один раз, сохраните настройки и выйдите.
-2. Скачайте и запустите **TMNTLauncher.exe**. Выберите оригинальный **TMNT.exe** рядом с **TMNT.DAT** и подтвердите установку. Игра в комплект не входит.
-3. В разделе **Профили** выберите «Совместимость» для первого запуска или нужное разрешение. В **Управление** нажмите «Назначить обоим игрокам», затем **Играть**.
+## First launch
 
-В дальнейшем запускайте лаунчер из папки игры. Для обновления нажмите **Сервис → Скачать с GitHub**, закройте лаунчер и откройте скачанный файл. При установке из другой папки предыдущая версия сохранится рядом с игрой в файле .bak.
+1. Install the game in a folder you can write to. Start it once, save the in-game settings and quit.
+2. Run **TMNTLauncher.exe**. When prompted, select the original **TMNT.exe** next to **TMNT.DAT** and confirm the destination.
+3. Start with the **Compatibility** profile at **60 FPS**. For two players, select **Assign both players** under **Controls**. Select **Play**.
 
-![Экран настройки мыши в версии 1.5](docs/controls.png)
+Run the launcher from the game folder next time. The interface follows the Windows language on first use. You can switch between English and Russian in the launcher. The game keeps its own language.
 
-## Два игрока за одной клавиатурой
+![Mouse and keyboard settings in TMNT 2003 Continued](docs/controls.png)
 
-| Действие | Игрок 1 | Игрок 2 |
+## Two players, one keyboard
+
+| Action | Player 1 | Player 2 |
 |:--|:--|:--|
-| Движение | WASD | Стрелки |
-| Быстрый и сильный удары | ЛКМ / ПКМ или F / G | Num 1 / Num 2 |
-| Прыжок | Пробел | Num 0 |
-| Рывок и бросок | E / R | Num 4 / Num 6 |
-| Особая атака | Нажатие колеса или C | Num 5 |
-| Бросить и сменить сюрикены | Колесо вверх / вниз или X / Q | Num 3 / Num + |
+| Move | WASD | Arrow keys |
+| Light / heavy attack | Left / right click or F / G | Num 1 / Num 2 |
+| Jump | Space | Num 0 |
+| Dash / throw | E / R | Num 4 / Num 6 |
+| Special attack | Middle click or C | Num 5 |
+| Throw / switch shuriken | Wheel up / down or X / Q | Num 3 / Num + |
+| Start / confirm | Enter | Num Enter |
 
-В меню ЛКМ выбирает пункт, ПКМ возвращает назад. **F11** переключает режим мыши между меню, боем и автоматическим распознаванием. **Esc** отвечает за паузу в бою и пропуск роликов. Быстрый пропуск Konami можно отключить в разделе «Мышь и Esc». Для работы этих функций запускайте игру через лаунчер.
+- **Menus** — left-click to select, right-click to go back, scroll to move and press the wheel to confirm.
+- **F11** cycles through menu, combat and automatic mouse modes. Use it if clicks still navigate menus during a fight.
+- On a supported build, **Esc** pauses combat and sends the confirm key to skip scenes that accept it. **Shift + Esc** passes Esc through to the game. Automatic Konami logo skipping is optional.
 
-## Экран и графика
+These shortcuts apply while the game window has focus and you started it through the launcher.
 
-- Разрешение рендеринга до **3840 × 2160**, сглаживание, фильтрация, масштабирование и вертикальная синхронизация.
-- Если при смене разрешения видна только часть кадра, закройте игру и примените профиль **Совместимость**. В режиме без рамки лаунчер ограничивает базовое разрешение игры до 1280 × 720, а dgVoodoo выводит изображение в выбранном размере.
-- Начните с **60 FPS**. Скорость прохождения и таймеры при более высоких лимитах пока не проверены.
+## Display and performance
 
-## Сюжет и слоты
+Use **60 FPS** as the baseline. The Full HD, QHD and 4K profiles use DirectX 11 with 4× MSAA and 16× anisotropic filtering. Scaling preserves the original field of view.
 
-**Пять ручных слотов и автокопия** хранят версии штатного savegame.dat в StorySlots. Дождитесь сохранения в самой игре и выйдите перед восстановлением. Слот возвращает к записанной игрой точке. Положение персонажа посреди боя не сохраняется.
+If part of the screen is dark or cropped, exit the game and apply **Compatibility**. This profile uses the desktop resolution without MSAA. In borderless mode the launcher can lower the internal game setting to 1280 × 720 while dgVoodoo renders at your selected resolution.
 
-**Продолжения без лимита** — экспериментальный режим. Лаунчер создаёт рядом отдельный TMNT-Continue.exe с изменённым расходом сердечек и таймером продолжения. Оригинальный файл остаётся целым. Поведение после последней жизни ещё проверяется.
+## Continues and save slots
 
-## Если что-то пошло не так
+**Unlimited continues** (experimental) creates a separate `TMNT-Continue.exe` on your PC. It prevents the game from spending shared hearts and stops the ten-second continue countdown. Press **Enter** to rejoin as player 1 or **Num Enter** as player 2 with the co-op preset. To play with the original rules, set **Story continues** to **Normal**. The original `TMNT.exe` stays intact.
 
-**Сервис → Журнал** открывает TMNTLauncher.log. Перед публикацией фрагмента удалите личные пути. Укажите версию Windows, видеокарту, разрешение и шаги до ошибки. Настройки можно восстановить из LauncherBackups через «Сервис».
+**Five manual slots and one automatic backup** keep copies of `savegame.dat` in `StorySlots`. Save through the game's own menu first. To restore, exit the game, load a slot in the launcher, start the game and choose **Load** in its menu. You return to the point the game saved. Slots cannot capture a fight in progress. On the supported build, the launcher checks the save size, format and checksum before copying it.
 
-Если кнопка назначения клавиш отсутствует, проверьте, что игра создала совместимый savesetting.dat. Установщик сохраняет существующие D3D9.dll и dgVoodoo.conf. Если ранее использовалась другая графическая обёртка, сделайте резервную копию и проверьте совместимость.
+## Updates and troubleshooting
 
-## Сборка
+- **Alt+Tab** — use borderless fullscreen. The launcher removes the game's always-on-top flag, releases its simulated keys in the background and fits the window again on return. New installs start with cursor capture off. For an older installation, turn off **Tools → Keep the cursor in the window** if needed.
+- **Keyboard volume** — **Tools → Route volume keys to Windows** is on by default. It forwards mute and volume down/up while the game is active. Disable it if a keyboard utility already handles these keys.
+- **Update** — download the latest launcher from GitHub, close the installed launcher and run the download from a different folder. The installer backs up the previous launcher as a `.bak` file. It leaves existing `D3D9.dll` and `dgVoodoo.conf` files in place.
+- **Missing controls** — save settings in the game to create a compatible `savesetting.dat`. The launcher keeps settings backups in `LauncherBackups`.
+- **Launch problems** — check `TMNTLauncher.log` in the game folder. For the supported game build, look for `Engine FPS` and `Story` entries to see performance and continue events. In a bug report, include Windows version, GPU, resolution and steps to reproduce. Remove personal paths from log excerpts.
 
-На 64-разрядной Windows с .NET Framework 4.8 запустите из корня проекта в PowerShell
+## Build from source
 
-~~~powershell
+On 64-bit Windows with .NET Framework 4.8, run the following in PowerShell from the repository root.
+
+```powershell
 .\src\build.ps1
-~~~
+```
 
-Скрипт рисует иконку из [Emblem.cs](src/Emblem.cs), скачивает [dgVoodoo 2.87.8](https://github.com/dege-diosg/dgVoodoo2/releases/tag/v2.87.8), проверяет SHA-256 архива и собирает **dist/TMNTLauncher.exe** штатным компилятором C#. Исходные файлы игры для сборки не нужны.
+The script renders the icon from [Emblem.cs](src/Emblem.cs), downloads [dgVoodoo 2.87.8](https://github.com/dege-diosg/dgVoodoo2/releases/tag/v2.87.8), verifies the archive's SHA-256 and compiles **dist/TMNTLauncher.exe** with the .NET Framework C# compiler. Building requires no game files.
 
-Графический компонент D3D9.dll из MS/x86 принадлежит Dege и поставляется без изменений в составе мода. [Документация и условия распространения dgVoodoo](https://dgvoodoo2.dege.freeweb.hu/dgVoodoo2/ReadmeGeneral_page/). Проект не связан с Konami и правообладателями TMNT.
+Dege’s `MS/x86/D3D9.dll` is included unchanged as part of the mod. See [dgVoodoo documentation and redistribution terms](https://dgvoodoo2.dege.freeweb.hu/dgVoodoo2/ReadmeGeneral_page/). This project is independent of Konami and the TMNT rights holders.

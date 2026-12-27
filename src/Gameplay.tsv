@@ -1,0 +1,44 @@
+MouseButtons	Left click|Right click|Middle click|Scroll up|Scroll down|Back button|Forward button	ЛКМ|ПКМ|Нажатие колеса|Колесо вверх|Колесо вниз|Боковая назад|Боковая вперёд
+GameActions	Dash|Throw|Special attack|Switch shuriken|Throw shuriken|Jump|Light attack|Heavy attack	Рывок|Бросок|Особая атака|Смена сюрикенов|Сюрикены|Прыжок|Быстрый удар|Сильный удар
+GameLayoutMissing	Could not read the game's key bindings.	Не удалось прочитать раскладку игры.
+CoopReady	✓   WASD  +  arrows and NumPad	✓   WASD  +  стрелки и NumPad
+CoopAssign	Assign both players	Назначить обоим игрокам
+CoopLayout	Local co-op	Локальная игра вдвоём
+MousePlayer	Mouse controls	Управление мышью
+MousePlayerOptions	1=Player 1|0=Off	1=Игрок 1|0=Выкл.
+MouseCursor	Highlight the menu cursor	Подсветка курсора в меню
+MouseCursorOptions	1=On|0=Off	1=Вкл.|0=Выкл.
+MouseMenuHelp	Left-click to select and right-click to go back. Scroll to move through a menu and press the wheel to confirm. Use the side buttons to move left or right. F11 cycles through Menu, Combat and Auto.	В меню ЛКМ выбирает пункт, ПКМ возвращает назад. Колесо листает, нажатие подтверждает. Боковые кнопки меняют выбор по горизонтали. F11 переключает режимы мыши по кругу — меню, бой, авто.
+MouseUnbound	Unassigned	Не назначено
+GameEscape	Esc in game	Esc в игре
+GameEscapeOptions	1=Pause and skip|0=Default Esc	1=Пауза и пропуск|0=Обычный Esc
+SkipLogos	Skip Konami logos	Пропуск логотипов Konami
+SkipLogoOptions	1=Automatically|0=Manually	1=Автоматически|0=Вручную
+GameEscapeHelp	Esc pauses combat and skips videos and dialogue. Use Shift + Esc for the original action. These bindings work while the game window is active after starting TMNT through the launcher.	В бою Esc открывает паузу. В роликах и диалогах Esc действует как Enter. Для обычного Esc нажмите Shift + Esc. Привязки действуют только при запуске из лаунчера и активном окне TMNT.
+GameEscapeFallback	This build requires manual mouse modes. Press F11 to select Menu for skipping with Esc, then press F11 again for Combat. Esc keeps its original action in Combat and Auto.	Для этой версии режим мыши выбирается вручную. Нажмите F11 для режима меню с пропуском по Esc, затем ещё раз для боя. В бою и авторежиме Esc работает как в оригинале.
+MouseSettings	Mouse and skip settings	Настройки мыши и пропуска
+MouseReset	Restore defaults	Вернуть стандартные
+StoryUnsupported	This version of TMNT.exe uses normal continues. Unlimited continues and save checksum checks require the supported game build.	Эта версия TMNT.exe использует обычные продолжения. Для продолжений без лимита и проверки контрольной суммы сохранений нужна поддерживаемая сборка игры.
+StoryCopyUnknown	Unrecognized copy of {0}. Select normal continues to launch the game.	Неизвестная копия {0}. Для запуска выберите обычные продолжения.
+StoryInvalidSize	The save file has an invalid size.	Некорректный размер сохранения.
+StoryInvalidData	The save file is incomplete or invalid. The previous save is unchanged.	Файл сохранения неполный или повреждён. Прежняя запись осталась без изменений.
+StoryMissing	Select Save in the game's main menu first.	Сначала выберите «Сохр.» в главном меню игры.
+StoryExitFirst	Exit the game before restoring a save.	Выйдите из игры перед восстановлением.
+StoryRestorePrompt	Make this the active save? Your current save will stay in the history. Choose Load in the game after launch.	Сделать эту запись активной? Текущий прогресс на диске останется в истории. После запуска выберите «Загр.».
+StoryRestored	Save restored. Choose Load in the game menu.	Запись восстановлена. В меню игры выберите «Загр.».
+StorySave	Save	Записать
+StoryLoad	Load	Загрузить
+StoryOverwritePrompt	Update slot {0}? The previous save will stay in the history.	Обновить слот {0}? Прежняя запись останется в истории.
+StorySaved	Slot {0} updated.	Слот {0} обновлён.
+StoryAuto	Auto backup	Автокопия
+StorySlot	Slot {0}	Слот {0}
+StoryEmpty	empty	пусто
+StoryContinues	Story continues	Продолжения в сюжете
+StoryContinueOptions	1=Unlimited, no timer|0=Normal	1=Без лимита и таймера|0=Обычные
+StoryContinueHelp	After defeat, press Enter for player 1 or Num Enter for player 2 with the co-op layout. Unlimited continues preserve hearts and stop the countdown.	Для продолжения после гибели в раскладке на двоих нажмите Enter за первого игрока или Num Enter за второго. В режиме без лимита сердца не расходуются, а таймер не идёт.
+StorySlotHelp	Slots copy the latest in-game save. To restore one, exit the game, load a slot here, then select Load in the game menu.	Слоты хранят последнее сохранение игры. Для загрузки закройте игру, выберите слот и после запуска нажмите «Загр.».
+StoryFirstSave	No savegame.dat yet. Finish a level and choose Save in the game. Slots only store progress saved by the game.	Пока нет savegame.dat. Завершите уровень и сохранитесь через «Сохр.» в игре. Слоты не фиксируют позицию внутри зоны.
+StoryHistory	History	История
+StoryRestore	Restore	Вернуть
+WindowsVolumeKeys	Route volume keys to Windows	Передавать клавиши громкости в Windows
+WindowsVolumeOptions	1=On|0=Off	1=Вкл.|0=Выкл.
