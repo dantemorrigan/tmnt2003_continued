@@ -2,13 +2,15 @@
 
 **Experimental companion tool for the [supported Windows game build](../README.md#which-game-build-do-i-need).** The game is not included.
 
-Run the following in PowerShell from the repository root on 64-bit Windows with .NET Framework 4.8.
+[Download TMNTLab.exe](https://github.com/dantemorrigan/tmnt2003_continued/releases/latest/download/TMNTLab.exe) and place it next to the original **TMNT.exe**. Start the game once, save your settings and quit before opening the Lab. Use a writable folder on a drive with hard link support, such as NTFS. The regular launcher is optional.
+
+To build from source instead, run the following in PowerShell from the repository root on 64-bit Windows with .NET Framework 4.8. The output is **dist/TMNTLab.exe**.
 
 ~~~powershell
 .\PracticeLab\build.ps1
 ~~~
 
-Copy **dist/TMNTLab.exe** next to the original **TMNT.exe** and launch it there. Use a writable folder on a drive with hard link support, such as NTFS. The normal launcher builds separately and does not contain the practice menu.
+### Using Practice Lab
 
 1. Choose a destination. For the final fights, pick 6-7 Shredder or 6-8 Oroku Saki. Press Start test. In Story mode choose a turtle and the first stage. The first map entry points to your destination for this run. Exit the game to change it.
 2. For a quick death test, enable one heart, 1 HP and unlimited continues. Take a hit. Wait longer than ten seconds and press Enter. Check the same area and heart count in PracticeLab/Run/TMNTLauncher.log. Disable unlimited continues for a stock comparison.
@@ -26,7 +28,9 @@ Run contains independent settings, saves and test executables. Its four TMNT*.DA
 
 **Экспериментальное меню для [поддерживаемой версии игры](../README.ru.md#какая-версия-игры-нужна).**
 
-Из корня репозитория выполните в PowerShell команду <code>.\PracticeLab\build.ps1</code>. Скопируйте <code>dist\TMNTLab.exe</code> рядом с исходным <code>TMNT.exe</code>. Нужна папка с правом записи и поддержкой жёстких ссылок, например на NTFS.
+[Скачайте TMNTLab.exe](https://github.com/dantemorrigan/tmnt2003_continued/releases/latest/download/TMNTLab.exe) и положите рядом с исходным `TMNT.exe`. Перед первым запуском утилиты откройте игру, сохраните настройки и выйдите. Нужна папка с правом записи и поддержкой жёстких ссылок, например на NTFS. Устанавливать обычный лаунчер необязательно.
+
+Для самостоятельной сборки выполните в PowerShell из корня репозитория команду <code>.\PracticeLab\build.ps1</code>. Готовый файл появится в <code>dist\TMNTLab.exe</code>.
 
 Откройте TMNTLab.exe из папки игры. «Шреддер» выбирает 6-7, «Ороку Саки» — 6-8. Нажмите «Запустить тест», выберите сюжет, персонажа и **первый этап**. Он ведёт в выбранную зону. Для смены зоны выйдите из игры.
 

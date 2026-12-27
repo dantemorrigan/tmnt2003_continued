@@ -16,7 +16,7 @@ Choose a rendering resolution up to **4K**, play local co-op on one keyboard and
 
 ## Which game build do I need?
 
-Use **Konami’s Teenage Mutant Ninja Turtles (2003) for Windows, 32-bit (x86)**. Battle Nexus, Mutant Nightmare, TMNT (2007) and console images are incompatible. **1.6.0** is the launcher version. The supported game executable has no version number in Windows file properties.
+Use **Konami’s Teenage Mutant Ninja Turtles (2003) for Windows, 32-bit (x86)**. Battle Nexus, Mutant Nightmare, TMNT (2007) and console images are incompatible. **1.7.0** is the launcher version. The supported game executable has no version number in Windows file properties.
 
 The launcher checks the original `TMNT.exe` and shows its compatibility status. **Unlimited continues and automatic game state detection** require an exact SHA-256 match.
 
@@ -90,7 +90,9 @@ If part of the screen is dark or cropped, exit the game and apply **Compatibilit
 
 ## Practice Lab
 
-[Build the optional Practice Lab](PracticeLab/README.md) to select a starting area, test a single heart or 1 HP and try experimental campaign snapshots. The tool has its own save folder and is built from source. The standard launcher download does not include it.
+[Download TMNTLab.exe](https://github.com/dantemorrigan/tmnt2003_continued/releases/latest/download/TMNTLab.exe) · [Practice Lab guide and known issues](PracticeLab/README.md)
+
+Place this optional tool beside the supported `TMNT.exe`. Choose from 38 starting areas, including Shredder and Oroku Saki. By default, Practice Lab starts with one heart, 1 HP and unlimited continues. It keeps its own settings and saves in `PracticeLab/Run`.
 
 **Windows 11 check** · Alt+Tab and keyboard volume controls worked on the test PC with launcher 1.6.0.
 

@@ -6,10 +6,11 @@ using System.Reflection;
 using System.Windows;
 using Microsoft.Win32;
 
-[assembly: AssemblyVersion("1.6.0.0")]
+[assembly: AssemblyVersion("1.7.0.0")]
 [assembly: AssemblyProduct("TMNT 2003 Continued")]
 
 partial class Launcher {
+ static readonly string BuildVersion=Assembly.GetExecutingAssembly().GetName().Version.ToString(3);
  const string DownloadUrl="https://github.com/dantemorrigan/tmnt2003_continued/releases/latest/download/TMNTLauncher.exe";
 
  static void DownloadLauncher(){

@@ -222,7 +222,7 @@ partial class Launcher {
  bool Confirm(string message){return MessageBox.Show(w,message,"TMNT",MessageBoxButton.YesNo,MessageBoxImage.Question)==MessageBoxResult.Yes;}
  void Service(){
   Note(T.Get(supported?"UiKnown":"UiUnknown"));
-  Row("TMNT Continued   /   1.6.0",Btn(T.Get("UiDownload"),DownloadLauncher));
+  Row("TMNT Continued   /   "+BuildVersion,Btn(T.Get("UiDownload"),DownloadLauncher));
   Row(T.Get("UiDiagnostics"),Btn(T.Get("UiLog"),()=>Process.Start("notepad.exe",Path.GetFullPath(LogFile))));
   Row(T.Get("UiDiscard"),Btn(T.Get("UiReload"),()=>{if(!Dirty||Confirm(T.Get("UiDiscardConfirm")))Reload();}));
   Choice(T.Get("WindowsVolumeKeys"),binds[VolumeKeys].ToString(),T.Get("WindowsVolumeOptions"),v=>binds[VolumeKeys]=int.Parse(v));
@@ -292,7 +292,7 @@ partial class Launcher {
   using(var icon=Assembly.GetExecutingAssembly().GetManifestResourceStream("Shell.ico"))
    w.Icon=new IconBitmapDecoder(icon,BitmapCreateOptions.PreservePixelFormat,BitmapCacheOption.OnLoad).Frames.Last();
   w.MaxHeight=SystemParameters.WorkArea.Height;w.MaxWidth=SystemParameters.WorkArea.Width;
-  Log("Launcher 1.6  Windows build="+Microsoft.Win32.Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion","CurrentBuild","?")+" directory="+Environment.CurrentDirectory);Find<Image>("Poster").Source=w.Icon;
+  Log("Launcher "+BuildVersion+"  Windows build="+Microsoft.Win32.Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion","CurrentBuild","?")+" directory="+Environment.CurrentDirectory);Find<Image>("Poster").Source=w.Icon;
   rows=Find<StackPanel>("Rows");nav=Find<StackPanel>("Nav");
   for(int i=0;i<pages.Length;i++){
    int index=i;
