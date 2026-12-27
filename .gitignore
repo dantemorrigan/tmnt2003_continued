@@ -1,0 +1,12 @@
+dist/
+*.zip
+*.dll
+*.exe
+*.bak
+*.log
+*.dat
+*.ini
+*.afs
+src/Shell.*
+StorySlots/
+LauncherBackups/

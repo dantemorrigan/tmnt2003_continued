@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 256" width="1120" height="256">
+ <title>TMNT 2003 Continued — Windows Edition</title>
+ <rect width="1120" height="256" fill="#101518"/>
+ <path fill="#192428" d="M480 256 700 0h420v256Z"/>
+ <g transform="translate(817) skewX(-38)">
+  <path fill="#348de2" d="M0 0h87v256H0z"/>
+  <path fill="#ac7be5" d="M102 0h87v256h-87z"/>
+  <path fill="#ff9b39" d="M204 0h87v256h-87z"/>
+  <path fill="#ec4852" d="M306 0h87v256h-87z"/>
+ </g>
+ <path fill="#101518" opacity=".35" d="M510 230 1120 91v165H510z"/>
+ <g font-family="Segoe UI,Arial,sans-serif" font-weight="900">
+  <text x="49" y="63" font-size="20" letter-spacing="6" fill="#b1f669">TMNT  /  2003</text>
+  <text x="43" y="156" font-size="84" fill="#f4f6f6" letter-spacing="-3">CONTINUED</text>
+  <text x="50" y="208" font-size="16" letter-spacing="3" fill="#a6b9be">WINDOWS   /   4K   /   LOCAL CO-OP</text>
+ </g>
+</svg>
