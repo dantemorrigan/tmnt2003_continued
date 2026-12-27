@@ -35,7 +35,7 @@ partial class Launcher {
   else if(Battle(phase,flags))name="battle";
   else return null;
   string players=(GameWord(state+0x40)!=0?"1":"-")+(GameWord(state+0x84)!=0?"2":"-");
-  string text=name+" phase="+phase.ToString("X")+" hearts="+GameWord(state+0x24)+" players="+players;
+  string text=name+" phase="+phase.ToString("X")+" hearts="+GameWord(state+0x24)+" players="+players+" area="+GameWord(state+0x13c);
   if(name=="continue")text+=" countdown="+(10-GameWord(task+0x30));
   return text;
  }

@@ -110,6 +110,8 @@ partial class Launcher {
  HashSet<int> pressed=new HashSet<int>();
  Stopwatch clock;
  bool escapeDown,escapeRouted;
+ Action captureProgress {get;set;}
+ bool captureHeld;
  int wheel;
  long nextLogo;
  bool Active(){return inputWindow!=IntPtr.Zero&&GetForegroundWindow()==inputWindow&&!IsIconic(inputWindow);}
@@ -153,6 +155,12 @@ partial class Launcher {
   if(n!=0||!Active())return CallNextHookEx(IntPtr.Zero,n,msg,data);
   int key=Marshal.ReadInt32(data);
   bool up=(msg.ToInt32()&1)!=0;
+  if(key==0x74&&captureProgress!=null){
+   // Queue one capture per press. File I/O must stay outside the keyboard hook.
+   if(!up&&!captureHeld)w.Dispatcher.BeginInvoke(captureProgress);
+   captureHeld=!up;
+   return new IntPtr(1);
+  }
   const int VK_VOLUME_MUTE=0xad,VK_VOLUME_UP=0xaf,LLKHF_INJECTED=0x10;
   if(key>=VK_VOLUME_MUTE&&key<=VK_VOLUME_UP&&binds[VolumeKeys]==1&&
      (Marshal.ReadInt32(data,8)&LLKHF_INJECTED)==0&&RouteVolume(key-VK_VOLUME_MUTE,up))return new IntPtr(1);
@@ -238,7 +246,7 @@ partial class Launcher {
   AssignScans();
   keyboard=OnKey;mouse=OnMouse;
   if(binds[7]==1)mh=SetWindowsHookEx(14,mouse,GetModuleHandle(null),0);
-  if(binds[8]==1||binds[7]==1||binds[VolumeKeys]==1)kh=SetWindowsHookEx(13,keyboard,GetModuleHandle(null),0);
+  if(binds[8]==1||binds[7]==1||binds[VolumeKeys]==1||captureProgress!=null)kh=SetWindowsHookEx(13,keyboard,GetModuleHandle(null),0);
   Log("Mouse="+(mh!=IntPtr.Zero)+" Esc="+(kh!=IntPtr.Zero&&binds[8]==1)+" Konami="+binds[9]+" VolumeKeys="+(kh!=IntPtr.Zero&&binds[VolumeKeys]==1));
   bool focused=Active();
   int gameId=child.Id;
@@ -253,7 +261,7 @@ partial class Launcher {
     }
     FlushClicks(true);HidePointer();
     Array.Clear(volumeHeld,0,volumeHeld.Length);
-    toggleHeld=escapeDown=escapeRouted=false;
+    toggleHeld=escapeDown=escapeRouted=captureHeld=false;
     nextState=0;
     if(pressed.Count>0||wheel!=0)Release(true);
     return;
@@ -303,6 +311,7 @@ partial class Launcher {
   if(mh!=IntPtr.Zero)UnhookWindowsHookEx(mh);
   if(kh!=IntPtr.Zero)UnhookWindowsHookEx(kh);
   kh=mh=inputWindow=launcherWindow=IntPtr.Zero;
+  captureHeld=false;
   Array.Clear(volumeHeld,0,volumeHeld.Length);
   if(clock!=null)Release(true);
  }

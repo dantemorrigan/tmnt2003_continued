@@ -1,6 +1,6 @@
 # TMNT Practice Lab
 
-**Experimental companion tool for the [supported Windows game build](../README.md#which-game-build-do-i-need).** The game is not included. In-game transfers, the last heart and F5 still need playtesting.
+**Experimental companion tool for the [supported Windows game build](../README.md#which-game-build-do-i-need).** The game is not included.
 
 Run the following in PowerShell from the repository root on 64-bit Windows with .NET Framework 4.8.
 
@@ -12,13 +12,19 @@ Copy **dist/TMNTLab.exe** next to the original **TMNT.exe** and launch it there.
 
 1. Choose a destination. For the final fights, pick 6-7 Shredder or 6-8 Oroku Saki. Press Start test. In Story mode choose a turtle and the first stage. The first map entry points to your destination for this run. Exit the game to change it.
 2. For a quick death test, enable one heart, 1 HP and unlimited continues. Take a hit. Wait longer than ten seconds and press Enter. Check the same area and heart count in PracticeLab/Run/TMNTLauncher.log. Disable unlimited continues for a stock comparison.
-3. Save normally, then use slot 1 for a backup. F5 attempts an experimental progression snapshot in slot 5. This cannot capture position, combat or unsaved area completion. Exit before restoring and use Load in the game.
+3. Save normally, then use slot 1 for a backup. Press **F5 during active Story combat** to capture campaign progress in slot 5. F5 skips the continue screen, menus and post-fight screens. It cannot capture position, combat or unsaved area completion. Exit before restoring and use Load in the game.
+
+### Windows 11 playtest
+
+Starting the first stage loaded Shredder's helipad (6-7, `area=37`). With 1 HP and unlimited continues, the log recorded 11 returns to the fight with the same single heart. After victory, the game wrote a 4,456-byte save. Its checksum passed and the automatic backup matched it byte for byte.
+
+The longest recorded continue prompt lasted about five seconds. Waiting past ten seconds and loading an F5 snapshot remain unverified. Windows reported `0xC0000005` when closing the test game after saving. The cause is unknown.
 
 Run contains independent settings, saves and test executables. Its four TMNT*.DAT archives and three .afs files are hard links to installed assets. Never edit those archives. No change to the running game's memory. The area names and ordering were checked against the local map table and the [campaign guide](https://strategywiki.org/wiki/Teenage_Mutant_Ninja_Turtles_%282003%29/Table_of_Contents). --check validates the test build table and menu without starting the game.
 
 ## Русский
 
-**Экспериментальное меню для [поддерживаемой версии игры](../README.ru.md#какая-версия-игры-нужна).** Переходы, последнее сердце и F5 ещё нужно проверить в игре.
+**Экспериментальное меню для [поддерживаемой версии игры](../README.ru.md#какая-версия-игры-нужна).**
 
 Из корня репозитория выполните в PowerShell команду <code>.\PracticeLab\build.ps1</code>. Скопируйте <code>dist\TMNTLab.exe</code> рядом с исходным <code>TMNT.exe</code>. Нужна папка с правом записи и поддержкой жёстких ссылок, например на NTFS.
 
@@ -26,6 +32,12 @@ Run contains independent settings, saves and test executables. Its four TMNT*.DA
 
 Для проверки смерти включите 1 HP, одно сердце и продолжения без лимита. Получите удар, подождите 12 секунд, нажмите Enter и сверьте уровень и число сердец. Журнал лежит в PracticeLab/Run/TMNTLauncher.log.
 
-Слот 1 копирует штатное сохранение тестовой игры. F5 в бою пробует сохранить прогресс кампании в слот 5. Позиция, враги и незавершённые события не переносятся. Для восстановления закройте игру и загрузите слот, затем выберите «Загр.» в игре.
+Слот 1 копирует штатное сохранение тестовой игры. Нажмите **F5 во время активного сюжетного боя**, чтобы записать прогресс кампании в слот 5. На экране продолжения, в меню и после боя F5 не записывает файл. Позиция, враги и незавершённые события не переносятся. Для восстановления закройте игру и загрузите слот, затем выберите «Загр.» в игре.
+
+### Результат на Windows 11
+
+Через первый этап карты удалось попасть на вертолётную площадку Шреддера (6-7, `area=37`). При 1 HP и продолжениях без лимита журнал зафиксировал 11 возвратов в тот же бой. Каждый раз оставалось одно сердце. После победы игра записала сохранение размером 4456 байт. Контрольная сумма верна, автокопия совпала с файлом побайтно.
+
+Самое долгое ожидание на экране продолжения заняло около пяти секунд. Ожидание дольше десяти секунд и загрузку снимка F5 пока не проверили. При закрытии тестовой игры после сохранения Windows зарегистрировала ошибку `0xC0000005`. Причина пока неизвестна.
 
 Папка Run хранит отдельные настройки и сохранения. Файлы архивов TMNT*.DAT и .afs в ней — жёсткие ссылки на ресурсы установленной игры. Их нельзя редактировать.

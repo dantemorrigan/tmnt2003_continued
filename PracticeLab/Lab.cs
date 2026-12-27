@@ -41,7 +41,6 @@ partial class Launcher {
  CheckBox last,fragile,infinite;
  TextBlock report,live;
  Button startLab;
- bool f5Held;
  string[] AreaNames(){
   var names=L(
    "Drain|Streets|Alley|Rooftops|Stockman|Boxes|Antiques|Subway station|Train|Bridge|Scrapyard|Nano|Warehouse|Truck|Construction site|Steel beams|Turtlebot|Helicopter|Foot|Museum|Dinosaurs|Egypt|Courtyard|Japanese gallery|Cavern|Greenhouse|Outside the lab|Genetics|Computer room|Master|Entrance|Garden|Laboratory|Mouser hangar|Ruined hangar|Elevator hall|Shredder|Oroku Saki",
@@ -81,18 +80,16 @@ partial class Launcher {
   startLab.IsEnabled=!running;
   if(!running){
    live.Text=L("Game closed","Игра закрыта")+"    /    "+L("Lab save","Сохранение")+"   "+(File.Exists(SaveName)?File.GetLastWriteTime(SaveName).ToString("HH:mm:ss"):"—");
-   f5Held=false;return;
+   return;
   }
   int root=GameWord(0x60a438);
   if(root<65536)return;
   int p=GameWord(root+0x40);
   live.Text="ID "+GameWord(root+0x13c)+"     /     HP "+(p>=65536?GameWord(p+0x30).ToString():"—")+"     /     ♥ "+GameWord(root+0x24)+"     /     "+Fps(child.Id)+" FPS";
-  bool f5=Active()&&GetAsyncKeyState(0x74)<0;
-  if(f5&&!f5Held)TryLab(Snapshot);
-  f5Held=f5;
  }
  public void RunLab(Application app,bool verify=false){
   PrepareLab();Init();
+  captureProgress=()=>{if(Active())TryLab(Snapshot);};
   new WindowInteropHelper(w).EnsureHandle();
   app.ShutdownMode=ShutdownMode.OnMainWindowClose;
   lab=new Window{Title="TMNT 2003   /   Practice Lab",Width=630,Height=715,MinWidth=515,MinHeight=430,MaxHeight=SystemParameters.WorkArea.Height,
@@ -130,11 +127,8 @@ partial class Launcher {
   report=new TextBlock{TextWrapping=TextWrapping.Wrap,Foreground=Color("B1F669"),Margin=new Thickness(3)};
   stack.Children.Add(report);
   lab.Closing+=(o,e)=>{if(child!=null&&!child.HasExited){e.Cancel=true;Report(T.Get("UiExitGame"));}};
-  var tick=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(45)};
-  int times=0;
-  tick.Tick+=(o,e)=>{
-   if(++times%10==0||f5Held||(Active()&&GetAsyncKeyState(0x74)<0))UpdateLab();
-  };
+  var tick=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(450)};
+  tick.Tick+=(o,e)=>UpdateLab();
   UpdateLab();
   if(verify){
    stack.Measure(new Size(565,Double.PositiveInfinity));
